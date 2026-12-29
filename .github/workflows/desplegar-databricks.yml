@@ -1,0 +1,17 @@
+name: Desplegar en Databricks
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "31 9 * * *"        # 05:31 en Santo Domingo (UTC-4)
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python scripts/databricks_deploy.py
+        env:
+          DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+          DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}

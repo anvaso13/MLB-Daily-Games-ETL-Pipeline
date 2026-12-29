@@ -1,0 +1,38 @@
+name: Publicar la web
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 11 * * *"       # 07:41 en Santo Domingo, después del job
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Descargar el export
+        env:
+          HOST: ${{ secrets.DATABRICKS_HOST }}
+          TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+        run: |
+          curl --fail --silent --show-error \
+            -H "Authorization: Bearer $TOKEN" \
+            "${HOST%/}/api/2.0/fs/files/Volumes/mlb_intelligence/gold/exports/mlb_web_data.json" \
+            -o mlb_web_data.json
+      - run: python scripts/validar_export.py mlb_web_data.json 8
+      - run: python web/build.py mlb_web_data.json
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/dist
+      - id: pages
+        uses: actions/deploy-pages@v5
