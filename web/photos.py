@@ -20,7 +20,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "photos.json"
 ENDPOINT = "https://query.wikidata.org/sparql"
-UA = "MLB-Performance-Intelligence/1.0 (https://github.com/Stanly06/MLB-Daily-Games-ETL-Pipeline)"
+UA = "MLB-Performance-Intelligence/1.0"
 PREFIX = "http://commons.wikimedia.org/wiki/Special:FilePath/"
 
 

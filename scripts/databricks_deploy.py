@@ -23,7 +23,7 @@ from pathlib import Path
 
 HOST = os.environ["DATABRICKS_HOST"].rstrip("/")
 TOKEN = os.environ["DATABRICKS_TOKEN"]
-REPO_URL = "https://github.com/Stanly06/MLB-Daily-Games-ETL-Pipeline"
+REPO_URL = "https://github.com/anvaso13/MLB-Daily-Games-ETL-Pipeline"
 FOLDER_NAME = os.environ.get("MLB_GIT_FOLDER_NAME", "MLB-Daily-Games-ETL-Pipeline")
 ROOT = Path(__file__).resolve().parents[1]
 

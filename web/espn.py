@@ -19,7 +19,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 CACHE = HERE / "espn.json"
-UA = "MLB-Performance-Intelligence/1.0 (https://github.com/Stanly06/MLB-Daily-Games-ETL-Pipeline)"
+UA = "MLB-Performance-Intelligence/1.0"
 SEARCH = "https://site.web.api.espn.com/apis/common/v3/search?type=player&limit=10&query="
 ATHLETE = "https://site.web.api.espn.com/apis/common/v3/sports/baseball/mlb/athletes/"
 
