@@ -1057,7 +1057,7 @@ function render() {
   document.getElementById("tabs").innerHTML = TABS.map(k => `<a href="#${HASH[k] || k}" data-tab="${k}"${k === tab ? ' aria-current="page"' : ""}>${t(k)}</a>`).join("");
   document.querySelectorAll("#tabs a").forEach(a => a.onclick = e => { e.preventDefault(); go(a.dataset.tab); });
   document.getElementById("foot").innerHTML = `<div class="creator">
-    <div class="who"><span class="k">${lang === "es" ? "Adaptado y desplegado por" : "Adapted and deployed by"}</span><b>Tu nombre</b><span class="bio">${lang === "es" ? "Basado en el proyecto de Stanly Fernández" : "Based on the project by Stanly Fernández"}</span></div>
+    <div class="who"><span class="k">${lang === "es" ? "Adaptado y desplegado por" : "Adapted and deployed by"}</span><b>Andres Vargas</b><span class="bio">${lang === "es" ? "Basado en el proyecto de Stanly Fernández" : "Based on the project by Stanly Fernández"}</span></div>
     <div class="links"><a href="https://github.com/anvaso13/MLB-Daily-Games-ETL-Pipeline" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/Stanly06/MLB-Daily-Games-ETL-Pipeline" target="_blank" rel="noreferrer">${lang === "es" ? "Proyecto original" : "Original project"}</a></div>
   </div><p>${esc(t("foot"))}</p>`;
   ({ league: viewLeague, team: viewTeam, player: viewPlayer, h2h: viewH2H, leaders: viewLeaders, dr: viewDR, forecast: viewForecast, calendar: viewCalendar, quality: viewQuality })[tab]();
