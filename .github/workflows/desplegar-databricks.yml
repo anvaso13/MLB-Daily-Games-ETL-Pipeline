@@ -11,7 +11,16 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python scripts/databricks_deploy.py
+      - name: Desplegar (reintenta si el servicio de Git esta arrancando)
+        shell: bash                 # activa pipefail: el fallo de python no se pierde en tee
+        run: |
+          for intento in 1 2 3 4; do
+            if python -u scripts/databricks_deploy.py 2>&1 | tee salida.txt; then exit 0; fi
+            grep -q "GIT_CLUSTER_NOT_READY" salida.txt || exit 1
+            echo "Intento $intento: Git todavia no esta listo. Espero 90 segundos."
+            sleep 90
+          done
+          exit 1
         env:
           DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
           DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}

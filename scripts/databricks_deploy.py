@@ -54,6 +54,7 @@ def api(method, path, body=None, query=None, allow_missing=False, soft=False):
 def main():
     git_failed = False
     me = api("GET", "/api/2.0/preview/scim/v2/Me")["userName"]
+    print(f"::add-mask::{me}")
     folder = f"/Users/{me}/{FOLDER_NAME}"
     print(f"Workspace user: {me}\nGit folder: {folder}")
 
